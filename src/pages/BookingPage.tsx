@@ -101,21 +101,41 @@ export function BookingPage() {
             onSlot={(slot) => setDraft((d) => ({ ...d, slot }))}
             selectedSlot={draft.slot}
             onNext={async () => {
-              if (!draft.slot || !draft.vehicleId) return;
-              setError(null);
-              const res = await bookAppointment({
-                token: draft.token,
-                vehicleId: draft.vehicleId,
-                serviceIds: draft.serviceIds,
-                slot: draft.slot,
-                dropOff: draft.dropOff,
-              });
-              if (res.error) { setError(res.error); return; }
-              if (res.appointment) {
-                setConfirmation(res.appointment);
-                setStep('done');
-              }
-            }}
+  if (!draft.slot || !draft.vehicleId) {
+    setError('Please select a vehicle and appointment time.');
+    return;
+  }
+
+  setError(null);
+
+  try {
+    const res = await bookAppointment({
+      token: draft.token,
+      vehicleId: draft.vehicleId,
+      serviceIds: draft.serviceIds,
+      slot: draft.slot,
+      dropOff: draft.dropOff,
+    });
+
+    if (res.error) {
+      setError(res.error);
+      return;
+    }
+
+    if (res.appointment) {
+      setConfirmation(res.appointment);
+      setStep('done');
+      return;
+    }
+
+    setError('The booking request returned no appointment. Please try again.');
+  } catch (err) {
+    console.error('Booking error:', err);
+    setError(
+      err instanceof Error ? err.message : 'Something went wrong while booking.'
+    );
+  }
+}}
             onBack={() => setStep('services')}
           />
         )}
