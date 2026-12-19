@@ -451,9 +451,7 @@ function ServiceStep({
                 <p className="text-sm font-semibold text-neutral-900">{s.name}</p>
                 {s.description && <p className="text-xs text-neutral-500">{s.description}</p>}
               </div>
-              {s.base_price != null && s.base_price > 0 && (
-                <span className="shrink-0 text-sm font-semibold text-neutral-700">{formatMoney(s.base_price)}</span>
-              )}
+          
               {active && <Check className="h-5 w-5 shrink-0 text-red-600" />}
             </button>
           );
