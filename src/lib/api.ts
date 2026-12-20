@@ -55,6 +55,21 @@ export async function fetchAvailableSlots(date: string): Promise<string[]> {
   const { data, error } = await supabase.rpc('get_available_slots', { p_date: date });
   return unwrap(data as string[], error) ?? [];
 }
+export async function fetchBookingDayStatus(date: string): Promise<{
+  can_book: boolean;
+  count: number;
+  capacity: number;
+}> {
+  const { data, error } = await supabase.rpc('get_booking_day_status', {
+    p_date: date,
+  });
+
+  return unwrap(data, error) as {
+    can_book: boolean;
+    count: number;
+    capacity: number;
+  };
+}
 
 export async function requestVerification(phone: string): Promise<{ sent?: boolean; dev_code?: string; token?: string; error?: string }> {
   const { data, error } = await supabase.rpc('request_customer_verification', { p_phone: phone });
